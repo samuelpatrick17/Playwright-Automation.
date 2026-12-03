@@ -24,7 +24,7 @@ const config=({
   
   use: {
     browserName: 'chromium',
-    headless: false,
+    headless: true,
     screenshot: 'on',  //'only-on-failure'
     trace: 'off',//off, on
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
