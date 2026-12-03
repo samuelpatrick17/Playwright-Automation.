@@ -1,8 +1,23 @@
 const { test, expect } = require('@playwright/test');
 const {PoManager} = require('../pageobjects/PoManager')
 const {customtest} = require('../utils/test-base')
-const dataset = JSON.parse(JSON.stringify(require('../utils/TestData.json')))
+// const dataset = JSON.parse(JSON.stringify(require('../utils/TestData.json')))
 // const dataset = require('../utils/TestData.json')
+const dataset = process.env.CI
+  ? [
+      {
+        email: process.env.USER1_EMAIL,
+        password: process.env.USER1_PASSWORD,
+        productName: 'ZARA COAT 3'
+      },
+      {
+        email: process.env.USER2_EMAIL,
+        password: process.env.USER2_PASSWORD,
+        productName: 'iphone 13 pro'
+      }
+    ]
+  : require('../utils/TestData.json');
+  
 for(const data of dataset)
 {
 test(`@Web practice test ${data.productName}`, async ({ page }) => {
